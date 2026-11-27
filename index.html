@@ -1,0 +1,44 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Custom Music Player</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="player">
+    <img id="cover" src="" alt="Album Art" />
+    <div class="title" id="title">SONG TITLE</div>
+    <div class="artist" id="artist">Artist</div>
+
+    <div class="progress-container">
+      <span class="time" id="current-time">0:00</span>
+      <div class="progress" onclick="seek(event)">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <span class="time" id="duration">0:00</span>
+    </div>
+
+    <div class="controls">
+      <button onclick="prevSong()">⏮️</button>
+      <button onclick="togglePlay()">⏯️</button>
+      <button onclick="nextSong()">⏭️</button>
+    </div>
+
+    <div class="volume-container">
+      <input type="range" id="volume" min="0" max="1" step="0.01" onchange="setVolume(this.value)">
+    </div>
+
+    <div class="playlist">
+      <h3>🎵 Playlist</h3>
+      <div id="playlist-container"></div>
+    </div>
+  </div>
+
+  <audio id="audio" ontimeupdate="updateProgress()" onended="nextSong()"></audio>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
